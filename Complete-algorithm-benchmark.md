@@ -3,13 +3,13 @@
 In this second part of the system, we will evaluate the ABR logic in its entirety, 
 instead of focusing exclusively on the predictor. Our primary goal is to maximize the requested bitrate without exceeding the channel's capacity, thus optimizing image quality while maintaining a stable framerate. To achieve this, we will compare the channel's maximum capacity with the bitrate requested and confirmed by the server.
 
-For this test, we will use the three-segment testing system defined in the following link: [Test](https://github.com/agutig/ABR_image_transport_tfg/wiki/Benchmarks)
+For this test, we will use the three-segment testing system defined in the following link: [Test](https://github.com/agutig/ABR_image_transport/wiki/Benchmarks)
 
 It is important to note that exceeding the channel's capacity does not immediately result in a loss of communication but causes delays in image transmission and a reduction in framerate. However, if the difference between the requested bitrate and the channel's capacity becomes too large, there is a risk of completely losing communication.
 
 In the following figure, it can be observed that, in general terms, the system operates appropriately, aiming to stay below the channel capacity threshold. Additionally, it adapts to the various artifacts presented in the different segments of the experiment, thus demonstrating its ability to adjust and optimize under varying network conditions.
 
-![](https://github.com/agutig/media_repository/blob/main/pictures/benchmark_3.png)
+![](https://github.com/agutig/media_repository/blob/main/tfg/benchmark_3.png)
 - <span style="color:purple;">**Purple**</span>: Applied configuration  
 - <span style="color:black;">**Black**</span>: Channel capacity
 
@@ -33,7 +33,7 @@ In comparison to the other two scenarios, if the channel capacity significantly 
 
 As a conclusion for this analysis, it can be observed that, in general terms, the system responds robustly and adequately. However, it presents two associated problems: the difficulty of reaching an optimal maximum under regular conditions, due to temporal estimation being exclusively client-side, and the proximity of the maximum rate to the channel limit, which narrows the decision threshold. These issues can be effectively resolved by introducing a maximum desired quality threshold and softening the ripple filter order, further optimizing the system's performance.
 
-![Benchmark](https://github.com/agutig/media_repository/blob/main/pictures/benchmark_4.png)
+![Benchmark](https://github.com/agutig/media_repository/blob/main/tfg/benchmark_4.png)
 - <span style="color:purple;">**Purple**</span>: Applied configuration  
 - <span style="color:black;">**Black**</span>: Channel capacity
 
